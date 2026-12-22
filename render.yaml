@@ -5,8 +5,8 @@ services:
     name: om-portfolio-api
     runtime: python
     rootDir: backend
-    # Starter (512 MB+) or higher recommended: torch + the embedding model need ~400 MB RAM.
-    plan: starter
+    # Free plan: 512 MB RAM (the API uses ~400 MB), sleeps after 15 min idle (~30-60 s cold start).
+    plan: free
     region: singapore
     buildCommand: >-
       pip install --upgrade pip &&
@@ -36,5 +36,8 @@ services:
         value: "1"
       - key: RATE_LIMIT
         value: 12/minute;150/day
+      # Keep PyTorch to one thread to save memory on the free instance.
+      - key: OMP_NUM_THREADS
+        value: "1"
       - key: LOG_LEVEL
         value: INFO
