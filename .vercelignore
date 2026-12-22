@@ -1,0 +1,14 @@
+# Only the frontend is deployed to Vercel. Never upload the backend, secrets or local builds.
+backend/
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.angular
+**/dist
+**/test-results
+**/playwright-report
+.venv/
+OM.pdf
+om_profile.jpeg
+render.yaml
