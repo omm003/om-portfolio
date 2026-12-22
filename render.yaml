@@ -26,8 +26,9 @@ services:
         value: /opt/render/project/src/backend/.hf-cache
       - key: GOOGLE_API_KEY
         sync: false
+      # gemini-3.8-flash is often overloaded on the free tier; flash-lite responds reliably.
       - key: GEMINI_MODEL
-        value: gemini-3.8-flash
+        value: gemini-3.5-flash-lite
       # Your Vercel production URL(s), comma-separated, no trailing slash.
       - key: ALLOWED_ORIGINS
         sync: false
