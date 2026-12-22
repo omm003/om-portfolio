@@ -1,0 +1,39 @@
+# Render Blueprint for the FastAPI + RAG backend.
+# Render dashboard -> New -> Blueprint -> select this repository.
+services:
+  - type: web
+    name: om-portfolio-api
+    runtime: python
+    rootDir: backend
+    # Starter (512 MB+) or higher recommended: torch + the embedding model need ~400 MB RAM.
+    plan: starter
+    region: singapore
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r requirements.txt &&
+      python -m scripts.ingest
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      # Keep the Hugging Face cache inside the project so the model downloaded
+      # during the build is shipped with the deploy (no download at boot).
+      - key: HF_HOME
+        value: /opt/render/project/src/backend/.hf-cache
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      # Your Vercel production URL(s), comma-separated, no trailing slash.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: RATE_LIMIT
+        value: 12/minute;150/day
+      - key: LOG_LEVEL
+        value: INFO

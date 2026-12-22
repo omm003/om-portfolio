@@ -1,0 +1,34 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python / backend ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+backend/data/
+backend/.hf-cache/
+*.log
+*.err
+
+# --- Frontend (see also frontend/.gitignore) ---
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/src/environments/environment.prod.ts
+frontend/test-results/
+frontend/playwright-report/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# --- Local screenshots ---
+/shot-*.png
