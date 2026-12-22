@@ -1,5 +1,7 @@
 # Om Prakash Pradhan: AI Portfolio with a RAG Assistant
 
+**Live site:** https://om-portfolio-virid.vercel.app
+
 Personal portfolio website for **Om Prakash Pradhan** (AI/ML Engineer | NLP & LLM Developer | GenAI Specialist | Data Engineer) with **Om's AI Assistant**, a retrieval-augmented chatbot that answers only from his CV (`OM.pdf`) and approved profile notes (`OM_PROFILE_NOTES.md`).
 
 | Layer | Stack |
