@@ -95,6 +95,16 @@ He is seeking a fresher role in AI/ML, Generative AI, NLP or Data Engineering.
 
 ## Projects
 
+### Twiggy Genie
+
+- Summary: A food-ordering commerce backend (search with delivery ETA, carts, orders, live status simulator) with a remote MCP server at /mcp using per-user bearer tokens, usable from Claude and Cursor. Genie is a streaming web agent built on the same MCP tools.
+- Features: multi-turn edits, one clarifying question for vague requests, live cart and order tracking, voice ordering, Hinglish, group orders, usual-order memory, and free Groq-to-Gemini model failover.
+- Safety: every rule is enforced in code, not the prompt. This includes allergen, diet and budget checks, a single-use confirmation id bound to the exact cart before any order, a second yes above Γé╣2,000, and stripped prompt injections.
+- Result: the evaluation passed 25/25 intents with 0 constraint violations.
+- Tech stack: TypeScript, Node.js, MCP, React, PostgreSQL (Neon), Docker, Groq, Gemini, Render
+- Live app: https://twiggy-genie-i53x.onrender.com (free plan, so the first request after idle can take up to a minute)
+- Repository: https://github.com/omm003/twiggy-genie
+
 ### SAIL Tender AI RAG
 
 <!-- Om: please describe this project. Suggested fields:

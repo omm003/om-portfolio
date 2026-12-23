@@ -131,6 +131,28 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = ['GenAI & RAG', 'NLP', 'Com
 
 export const PROJECTS: Project[] = [
   {
+    id: 'twiggy-genie',
+    title: 'Twiggy Genie',
+    categories: ['GenAI & RAG', 'Full-Stack & Analytics'],
+    summary:
+      'A food-ordering commerce backend (search with delivery ETA, carts, orders, live status simulator) with a remote MCP server at /mcp using per-user bearer tokens, usable from Claude and Cursor. Genie, a streaming web agent, runs on the same MCP tools.',
+    tags: ['TypeScript', 'Node.js', 'MCP', 'React', 'PostgreSQL', 'Docker', 'Groq', 'Gemini', 'Render'],
+    architecture: [
+      'One Node/TypeScript service with three parts: the commerce API, a remote Streamable HTTP MCP server at /mcp, and the Genie web agent.',
+      'Genie is an MCP client of the same server: streaming chat, a visible tool-call trace, a live cart and live order tracking over SSE.',
+      'Multi-turn edits, one clarifying question for vague requests, voice ordering, Hinglish, group orders, and usual-order memory.',
+      'Free-tier model failover from Groq to Gemini (and OpenRouter) when a model hits a rate limit.',
+      'Safety rules enforced in code, not the prompt: allergen, diet and budget checks, a single-use confirmation id bound to the exact cart before any order, a second confirmation above Γé╣2,000, and sanitised prompt injections.',
+      'Deployed as a Docker image on Render with a Neon Postgres database; CI runs typecheck, tests and a Docker boot check.',
+    ],
+    contributions: ['Built the commerce API, MCP server, Genie agent, web app, evaluation suite and deployment.'],
+    highlights: ['Eval passed 25/25 intents with 0 constraint violations.'],
+    links: [
+      { label: 'Live app', url: 'https://twiggy-genie-i53x.onrender.com' },
+      { label: 'GitHub', url: 'https://github.com/omm003/twiggy-genie' },
+    ],
+  },
+  {
     id: 'sail-tender-ai-rag',
     title: 'SAIL Tender AI RAG',
     categories: ['GenAI & RAG'],
